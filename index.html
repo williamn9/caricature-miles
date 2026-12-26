@@ -726,12 +726,16 @@
 
     .reward-card {
       text-align: center;
-      padding: 1.05rem 0.75rem;
+      padding: 0.7rem 0.7rem 1rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 0.3rem;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .reward-card:hover .reward-photo img {
+      transform: scale(1.04);
     }
 
     .reward-card.unlocked {
@@ -739,10 +743,22 @@
       background: #fff9f4;
     }
 
-    .reward-card .icon {
-      font-size: 1.55rem;
-      line-height: 1;
-      margin-bottom: 0.1rem;
+    .reward-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border-radius: 11px;
+      border: 1px solid #f0ece6;
+      overflow: hidden;
+      margin-bottom: 0.4rem;
+    }
+
+    .reward-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.2s ease;
     }
 
     .reward-name {
@@ -1047,25 +1063,25 @@
       <h2 class="sec-title" id="rewards-title">儲夠換禮物</h2>
       <div class="rewards-grid">
         <div class="card reward-card" data-cost="100">
-          <span class="icon" aria-hidden="true">🧢</span>
+          <div class="reward-photo"><img src="images/cap.jpg" alt="Cap" loading="lazy" /></div>
           <div class="reward-name">Cap</div>
           <div class="reward-miles">100 里</div>
           <span class="reward-status">可換領 ✓</span>
         </div>
         <div class="card reward-card" data-cost="300">
-          <span class="icon" aria-hidden="true">🖍️</span>
+          <div class="reward-photo"><img src="images/copic-marker.jpg" alt="Copic Marker" loading="lazy" /></div>
           <div class="reward-name">Copic Marker</div>
           <div class="reward-miles">300 里</div>
           <span class="reward-status">可換領 ✓</span>
         </div>
         <div class="card reward-card" data-cost="600">
-          <span class="icon" aria-hidden="true">👕</span>
+          <div class="reward-photo"><img src="images/tee.jpg" alt="Tee" loading="lazy" /></div>
           <div class="reward-name">Tee</div>
           <div class="reward-miles">600 里</div>
           <span class="reward-status">可換領 ✓</span>
         </div>
         <div class="card reward-card" data-cost="1200">
-          <span class="icon" aria-hidden="true">🎨</span>
+          <div class="reward-photo"><img src="images/copic-set.jpg" alt="Copic Marker 套裝" loading="lazy" /></div>
           <div class="reward-name">Copic Marker 套裝</div>
           <div class="reward-miles">1,200 里</div>
           <span class="reward-status">仲差 600 里</span>
