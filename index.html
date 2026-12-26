@@ -288,7 +288,7 @@
     }
 
     .node-pin-txt {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       fill: var(--ink-soft);
       text-anchor: middle;
@@ -720,10 +720,10 @@
     </section>
 
     <section aria-labelledby="milestone-title">
-      <h2 class="sec-title" id="milestone-title">累計里程碑路線圖 <small>額外獎賞 · 唔係總數</small></h2>
+      <h2 class="sec-title" id="milestone-title">里數獎賞路線圖 <small>建議兌換里數</small></h2>
       <div class="milestone-box">
         <!-- Desktop Winding Path SVG -->
-        <svg class="path-svg" viewBox="0 0 820 228" role="img" aria-label="累計里程碑路線圖：0幅起步、10幅額外+20里、30幅額外+50里、50幅額外+100里、100幅額外+200里">
+        <svg class="path-svg" viewBox="0 0 820 228" role="img" aria-label="里數獎賞路線圖：0里起步、100里貼紙、300里Cap帽、600里T恤、1,200里簽名書">
           <path
             id="base-road"
             d="M 65 136 C 125 136, 165 82, 225 82 C 295 82, 340 142, 410 142 C 480 142, 525 82, 595 82 C 655 82, 695 136, 748 136"
@@ -756,77 +756,77 @@
           </g>
 
           <!-- Stop 0: Start -->
-          <g class="path-node reached" data-val="0">
+          <g class="path-node reached" data-miles="0" data-drawings="0">
             <rect class="node-card" x="15" y="164" width="100" height="46" rx="12" />
             <text class="node-title" x="65" y="185">起步</text>
-            <text class="node-sub" x="65" y="202">0 幅 · 0 里</text>
-            <circle class="node-pin-bg" cx="65" cy="136" r="15" />
+            <text class="node-sub" x="65" y="202">0 里</text>
+            <circle class="node-pin-bg" cx="65" cy="136" r="16" />
             <text class="node-pin-txt" x="65" y="136">0</text>
           </g>
 
-          <!-- Stop 1: 10 -->
-          <g class="path-node" data-val="10">
+          <!-- Stop 1: 100 -->
+          <g class="path-node" data-miles="100" data-drawings="10">
             <rect class="node-card" x="160" y="8" width="130" height="48" rx="12" />
-            <text class="node-title" x="225" y="27">累計 10 幅</text>
-            <text class="node-bonus" x="225" y="46">額外 +20 里</text>
-            <circle class="node-pin-bg" cx="225" cy="82" r="17" />
-            <text class="node-pin-txt" x="225" y="82">10</text>
+            <text class="node-title" x="225" y="27">🏷️ 貼紙</text>
+            <text class="node-bonus" x="225" y="46">100 里</text>
+            <circle class="node-pin-bg" cx="225" cy="82" r="18" />
+            <text class="node-pin-txt" x="225" y="82">100</text>
           </g>
 
-          <!-- Stop 2: 30 -->
-          <g class="path-node" data-val="30">
+          <!-- Stop 2: 300 -->
+          <g class="path-node" data-miles="300" data-drawings="30">
             <rect class="node-card" x="345" y="168" width="130" height="48" rx="12" />
-            <text class="node-title" x="410" y="187">累計 30 幅</text>
-            <text class="node-bonus" x="410" y="206">額外 +50 里</text>
-            <circle class="node-pin-bg" cx="410" cy="142" r="17" />
-            <text class="node-pin-txt" x="410" y="142">30</text>
+            <text class="node-title" x="410" y="187">🧢 Cap 帽</text>
+            <text class="node-bonus" x="410" y="206">300 里</text>
+            <circle class="node-pin-bg" cx="410" cy="142" r="18" />
+            <text class="node-pin-txt" x="410" y="142">300</text>
           </g>
 
-          <!-- Stop 3: 50 -->
-          <g class="path-node" data-val="50">
+          <!-- Stop 3: 600 -->
+          <g class="path-node" data-miles="600" data-drawings="60">
             <rect class="node-card" x="530" y="8" width="130" height="48" rx="12" />
-            <text class="node-title" x="595" y="27">累計 50 幅</text>
-            <text class="node-bonus" x="595" y="46">額外 +100 里</text>
-            <circle class="node-pin-bg" cx="595" cy="82" r="17" />
-            <text class="node-pin-txt" x="595" y="82">50</text>
+            <text class="node-title" x="595" y="27">👕 T 恤</text>
+            <text class="node-bonus" x="595" y="46">600 里</text>
+            <circle class="node-pin-bg" cx="595" cy="82" r="18" />
+            <text class="node-pin-txt" x="595" y="82">600</text>
           </g>
 
-          <!-- Stop 4: 100 -->
-          <g class="path-node" data-val="100">
+          <!-- Stop 4: 1200 -->
+          <g class="path-node" data-miles="1200" data-drawings="120">
             <rect class="node-card" x="682" y="164" width="132" height="48" rx="12" />
-            <text class="node-title" x="748" y="183">累計 100 幅</text>
-            <text class="node-bonus" x="748" y="202">額外 +200 里</text>
-            <circle class="node-pin-bg" cx="748" cy="136" r="18" />
-            <text class="node-pin-txt" x="748" y="136">100</text>
+            <text class="node-title" x="748" y="183">📖 簽名書</text>
+            <text class="node-bonus" x="748" y="202">1,200 里</text>
+            <circle class="node-pin-bg" cx="748" cy="136" r="20" />
+            <text class="node-pin-txt" x="748" y="136">1200</text>
           </g>
         </svg>
 
         <!-- Mobile Vertical Path -->
         <div class="v-path">
-          <div class="v-step reached" data-val="0">
-            <span class="v-step-left">起步 · 0 幅</span>
+          <div class="v-step reached" data-miles="0" data-drawings="0">
+            <span class="v-step-left">起步</span>
             <span class="v-step-sub">0 里</span>
           </div>
-          <div class="v-step" data-val="10">
-            <span class="v-step-left">累計 10 幅</span>
-            <span class="v-step-bonus">額外 +20 里</span>
+          <div class="v-step" data-miles="100" data-drawings="10">
+            <span class="v-step-left">🏷️ 貼紙</span>
+            <span class="v-step-bonus">100 里</span>
           </div>
-          <div class="v-step" data-val="30">
-            <span class="v-step-left">累計 30 幅</span>
-            <span class="v-step-bonus">額外 +50 里</span>
+          <div class="v-step" data-miles="300" data-drawings="30">
+            <span class="v-step-left">🧢 Cap 帽</span>
+            <span class="v-step-bonus">300 里</span>
           </div>
-          <div class="v-step" data-val="50">
-            <span class="v-step-left">累計 50 幅</span>
-            <span class="v-step-bonus">額外 +100 里</span>
+          <div class="v-step" data-miles="600" data-drawings="60">
+            <span class="v-step-left">👕 T 恤</span>
+            <span class="v-step-bonus">600 里</span>
           </div>
-          <div class="v-step" data-val="100">
-            <span class="v-step-left">累計 100 幅</span>
-            <span class="v-step-bonus">額外 +200 里</span>
+          <div class="v-step" data-miles="1200" data-drawings="120">
+            <span class="v-step-left">📖 簽名書</span>
+            <span class="v-step-bonus">1,200 里</span>
           </div>
         </div>
 
         <div class="example-bar">
-          例：50 幅 × 10 里 = 500 里 + <span>額外 100 里</span> = 合共 600 里
+          例：畫 60 幅 × 10 里 = <span>600 里</span> → 可換領 <span>👕 T 恤</span>
         </div>
       </div>
     </section>
@@ -840,19 +840,19 @@
               <label for="drawings-range">已畫幅數</label>
               <div class="stepper">
                 <button type="button" class="step-btn" id="minus-btn" aria-label="減一幅">−</button>
-                <input type="text" id="drawings-display" class="count-val" value="50" readonly aria-label="幅數" />
+                <input type="text" id="drawings-display" class="count-val" value="60" readonly aria-label="幅數" />
                 <button type="button" class="step-btn" id="plus-btn" aria-label="加一幅">+</button>
               </div>
             </div>
-            <input type="range" id="drawings-range" min="0" max="120" value="50" />
+            <input type="range" id="drawings-range" min="0" max="120" value="60" />
           </div>
 
           <div class="presets">
             <button type="button" class="preset-btn" data-val="1">1 幅</button>
             <button type="button" class="preset-btn" data-val="10">10 幅</button>
             <button type="button" class="preset-btn" data-val="30">30 幅</button>
-            <button type="button" class="preset-btn selected" data-val="50">50 幅</button>
-            <button type="button" class="preset-btn" data-val="100">100 幅</button>
+            <button type="button" class="preset-btn selected" data-val="60">60 幅</button>
+            <button type="button" class="preset-btn" data-val="120">120 幅</button>
           </div>
 
           <div class="toggles">
@@ -880,11 +880,10 @@
             <div class="total-number" id="total-miles">600<span>里</span></div>
           </div>
           <ul class="breakdown">
-            <li><span>基本 (<span id="bd-count">50</span> 幅 × 10 里)</span><strong id="bd-base">+500 里</strong></li>
-            <li><span>里程碑額外</span><strong id="bd-milestone">+100 里</strong></li>
+            <li><span>基本 (<span id="bd-count">60</span> 幅 × 10 里)</span><strong id="bd-base">+600 里</strong></li>
             <li><span>新手 / Model</span><strong id="bd-extra">+0 里</strong></li>
           </ul>
-          <div class="next-note" id="next-note">仲差 50 幅 → 解鎖 100 幅 (額外 +200 里)</div>
+          <div class="next-note" id="next-note">仲差 600 里 → 解鎖 簽名書 (1,200 里)</div>
         </div>
       </div>
     </section>
@@ -939,44 +938,43 @@
     const totalEl = document.getElementById("total-miles");
     const bdCount = document.getElementById("bd-count");
     const bdBase = document.getElementById("bd-base");
-    const bdMilestone = document.getElementById("bd-milestone");
     const bdExtra = document.getElementById("bd-extra");
     const nextNote = document.getElementById("next-note");
 
-    const MILESTONES = [
-      { count: 10, bonus: 20 },
-      { count: 30, bonus: 50 },
-      { count: 50, bonus: 100 },
-      { count: 100, bonus: 200 }
+    const PRIZES = [
+      { miles: 100, name: "貼紙" },
+      { miles: 300, name: "Cap 帽" },
+      { miles: 600, name: "T 恤" },
+      { miles: 1200, name: "簽名書" }
     ];
 
     const STOPS_X = [
-      { c: 0, x: 65 },
-      { c: 10, x: 225 },
-      { c: 30, x: 410 },
-      { c: 50, x: 595 },
-      { c: 100, x: 748 }
+      { m: 0, x: 65 },
+      { m: 100, x: 225 },
+      { m: 300, x: 410 },
+      { m: 600, x: 595 },
+      { m: 1200, x: 748 }
     ];
 
     const totalRoadLen = activeRoad.getTotalLength();
     activeRoad.style.strokeDasharray = totalRoadLen;
 
-    function getTargetX(count) {
-      if (count <= 0) return STOPS_X[0].x;
-      if (count >= 100) return STOPS_X[STOPS_X.length - 1].x;
+    function getTargetX(miles) {
+      if (miles <= 0) return STOPS_X[0].x;
+      if (miles >= 1200) return STOPS_X[STOPS_X.length - 1].x;
       for (let i = 0; i < STOPS_X.length - 1; i++) {
         const a = STOPS_X[i];
         const b = STOPS_X[i + 1];
-        if (count >= a.c && count <= b.c) {
-          const t = (count - a.c) / (b.c - a.c);
+        if (miles >= a.m && miles <= b.m) {
+          const t = (miles - a.m) / (b.m - a.m);
           return a.x + t * (b.x - a.x);
         }
       }
       return STOPS_X[0].x;
     }
 
-    function updatePath(count) {
-      const targetX = getTargetX(count);
+    function updatePath(miles) {
+      const targetX = getTargetX(miles);
       let lo = 0;
       let hi = totalRoadLen;
       for (let i = 0; i < 16; i++) {
@@ -990,13 +988,13 @@
       pathMarker.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
     }
 
-    function getMilestone(count) {
-      let current = { count: 0, bonus: 0 };
-      let next = MILESTONES[0];
-      for (let i = 0; i < MILESTONES.length; i++) {
-        if (count >= MILESTONES[i].count) {
-          current = MILESTONES[i];
-          next = MILESTONES[i + 1] || null;
+    function getPrizeProgress(miles) {
+      let current = { miles: 0, name: "起步" };
+      let next = PRIZES[0];
+      for (let i = 0; i < PRIZES.length; i++) {
+        if (miles >= PRIZES[i].miles) {
+          current = PRIZES[i];
+          next = PRIZES[i + 1] || null;
         }
       }
       return { current, next };
@@ -1008,26 +1006,25 @@
       displayInput.value = count;
 
       const base = count * 10;
-      const { current, next } = getMilestone(count);
       const extra = (count > 0 && newbieBox.checked ? 20 : 0) + (modelBox.checked ? 100 : 0);
-      const total = base + current.bonus + extra;
+      const total = base + extra;
+      const { current, next } = getPrizeProgress(total);
 
       totalEl.innerHTML = `${total.toLocaleString()}<span>里</span>`;
       bdCount.textContent = count;
-      bdBase.textContent = `+${base} 里`;
-      bdMilestone.textContent = `+${current.bonus} 里`;
-      bdExtra.textContent = `+${extra} 里`;
+      bdBase.textContent = `+${base.toLocaleString()} 里`;
+      bdExtra.textContent = `+${extra.toLocaleString()} 里`;
       nextNote.textContent = next
-        ? `仲差 ${next.count - count} 幅 → 解鎖 ${next.count} 幅 (額外 +${next.bonus} 里)`
-        : "已達最高里程碑 (100 幅 · 額外 +200 里)";
+        ? `仲差 ${(next.miles - total).toLocaleString()} 里 → 解鎖 ${next.name} (${next.miles.toLocaleString()} 里)`
+        : "已解鎖全部獎賞 🎉 (簽名書 · 1,200 里)";
 
-      updatePath(count);
+      updatePath(total);
 
       [pathNodes, vSteps].forEach((list) => {
         list.forEach((el) => {
-          const v = Number(el.dataset.val);
-          el.classList.toggle("reached", count >= v);
-          el.classList.toggle("current", current.count === v);
+          const m = Number(el.dataset.miles);
+          el.classList.toggle("reached", total >= m);
+          el.classList.toggle("current", current.miles === m);
         });
       });
 
@@ -1065,10 +1062,10 @@
     newbieBox.addEventListener("change", () => update(rangeInput.value));
     modelBox.addEventListener("change", () => update(rangeInput.value));
     presetBtns.forEach((b) => b.addEventListener("click", () => update(b.dataset.val)));
-    pathNodes.forEach((n) => n.addEventListener("click", () => update(n.dataset.val)));
-    vSteps.forEach((s) => s.addEventListener("click", () => update(s.dataset.val)));
+    pathNodes.forEach((n) => n.addEventListener("click", () => update(n.dataset.drawings)));
+    vSteps.forEach((s) => s.addEventListener("click", () => update(s.dataset.drawings)));
 
-    update(50);
+    update(60);
   </script>
 </body>
 </html>
