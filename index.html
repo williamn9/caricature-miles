@@ -86,14 +86,14 @@
 
     /* Layout */
     main {
-      padding: 1.75rem 0 2.5rem;
+      padding: 1.75rem 0 2.75rem;
       display: grid;
-      gap: 1.75rem;
+      gap: 1.85rem;
     }
 
     .sec-title {
-      margin: 0 0 0.75rem;
-      font-size: 1.15rem;
+      margin: 0 0 0.8rem;
+      font-size: 1.2rem;
       font-weight: 800;
       display: flex;
       flex-wrap: wrap;
@@ -106,53 +106,42 @@
       font-weight: 700;
       color: var(--orange-deep);
       background: var(--orange-soft);
-      padding: 0.12rem 0.55rem;
+      padding: 0.14rem 0.6rem;
       border-radius: 999px;
-    }
-
-    /* 3 Ways to Earn */
-    .earn-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.75rem;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1rem 1.1rem;
+      padding: 1.15rem 1.25rem;
     }
 
     .earn-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 1rem;
       position: relative;
-    }
-
-    .earn-card.highlight {
-      border-color: var(--orange);
-      background: #fff9f4;
+      padding: 1.15rem 1.35rem;
     }
 
     .earn-name {
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 1.08rem;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.4rem;
     }
 
     .earn-sub {
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       color: var(--ink-soft);
-      margin-top: 0.1rem;
+      margin-top: 0.15rem;
     }
 
     .pts {
-      font-size: 1.35rem;
+      font-size: 1.5rem;
       font-weight: 900;
       color: var(--orange);
       white-space: nowrap;
@@ -219,6 +208,15 @@
       transform: translateX(-50%);
       border: 6px solid transparent;
       border-top-color: var(--charcoal);
+    }
+
+    .tip-box.tip-start {
+      left: -60px;
+      transform: none;
+    }
+
+    .tip-box.tip-start::after {
+      left: 70px;
     }
 
     .tip-wrap:hover .tip-box,
@@ -413,14 +411,15 @@
     /* Calculator */
     .calc-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 0.9rem;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1rem;
+      align-items: stretch;
     }
 
     .calc-controls {
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 1rem;
     }
 
     .slider-row {
@@ -428,6 +427,7 @@
       align-items: center;
       justify-content: space-between;
       font-weight: 800;
+      font-size: 0.98rem;
     }
 
     .stepper {
@@ -491,29 +491,77 @@
       border-color: var(--charcoal);
     }
 
+    .bonus-box {
+      background: #fff8f2;
+      border: 1.5px solid var(--peach-border);
+      border-radius: 13px;
+      padding: 0.85rem 0.95rem;
+    }
+
+    .toggles-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+
+    .toggles-label span {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--orange);
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+    }
+
     .toggles {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
     }
 
     .toggle-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.4rem;
-      padding: 0.55rem 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 700;
+      gap: 0.6rem;
+      padding: 0.56rem 0.85rem;
+      background: #ffffff;
+      border: 1.5px solid var(--peach-border);
+      border-radius: 11px;
+      font-size: 0.92rem;
+      font-weight: 800;
       cursor: pointer;
       position: relative;
+      box-shadow: 0 2px 6px rgba(239, 91, 20, 0.08);
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .toggle-item:not(.disabled):hover {
+      border-color: var(--orange);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(239, 91, 20, 0.16);
     }
 
     .toggle-item:has(input:checked) {
-      background: var(--orange-soft);
-      border-color: var(--peach-border);
+      background: #ffece0;
+      border-color: var(--orange);
+      box-shadow: 0 3px 10px rgba(239, 91, 20, 0.18);
+    }
+
+    .toggle-item.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background: #f5f3ef;
+      border-color: var(--border);
+      box-shadow: none;
+    }
+
+    .toggle-item.disabled input {
+      cursor: not-allowed;
     }
 
     .toggle-left {
@@ -524,85 +572,109 @@
 
     .toggle-item input {
       accent-color: var(--orange);
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
     }
 
     .toggle-pts {
+      font-size: 0.84rem;
+      font-weight: 900;
       color: var(--orange-deep);
+      background: var(--orange-soft);
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .toggle-item:has(input:checked) .toggle-pts {
+      background: var(--orange);
+      color: #ffffff;
+    }
+
+    .toggle-item.disabled .toggle-pts {
+      background: #e9e6e1;
+      color: var(--ink-soft);
     }
 
     .calc-result {
       background: var(--charcoal);
       color: #ffffff;
       border-radius: var(--radius);
-      padding: 1.1rem 1.25rem;
+      padding: 1.4rem 1.45rem;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 0.75rem;
+      justify-content: flex-start;
+      gap: 1.15rem;
     }
 
     .total-label {
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       color: #c9c6c0;
       font-weight: 700;
+      margin-bottom: 0.2rem;
     }
 
     .total-number {
-      font-size: 2.35rem;
+      font-size: 2.75rem;
       font-weight: 900;
       color: #ff8647;
-      line-height: 1.1;
+      line-height: 1.08;
       font-variant-numeric: tabular-nums;
     }
 
     .total-number span {
-      font-size: 1rem;
+      font-size: 1.1rem;
       color: #ffffff;
-      margin-left: 0.25rem;
+      margin-left: 0.3rem;
     }
 
     .breakdown {
       list-style: none;
       margin: 0;
-      padding: 0.65rem 0;
+      padding: 0.9rem 0;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       display: grid;
-      gap: 0.3rem;
-      font-size: 0.86rem;
+      gap: 0.55rem;
+      font-size: 0.92rem;
       font-variant-numeric: tabular-nums;
     }
 
     .breakdown li {
       display: flex;
       justify-content: space-between;
+      gap: 0.75rem;
       color: #e4e1dc;
     }
 
     .next-note {
-      font-size: 0.83rem;
-      color: #ffd0b5;
+      margin-top: auto;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #ffd7c0;
       font-weight: 700;
+      background: rgba(255, 134, 71, 0.12);
+      border: 1px solid rgba(255, 134, 71, 0.28);
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
     }
 
     /* Rewards */
     .rewards-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.7rem;
+      gap: 0.8rem;
     }
 
     .reward-card {
       text-align: center;
-      padding: 0.95rem 0.65rem;
+      padding: 1.05rem 0.75rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.3rem;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
@@ -644,12 +716,49 @@
       color: #ffffff;
     }
 
+    .participate-note {
+      margin-top: 0.65rem;
+      background: var(--orange-soft);
+      border: 1px solid var(--peach-border);
+      border-radius: 12px;
+      padding: 0.7rem 1.1rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .participate-note strong {
+      color: var(--orange-deep);
+    }
+
+    .participate-note a {
+      color: var(--orange-deep);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .participate-note a:hover {
+      color: var(--orange);
+    }
+
+    .hero-meta a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .hero-meta a:hover {
+      color: #ffffff;
+    }
+
     footer {
       text-align: center;
-      padding: 1.25rem 1rem 2rem;
-      color: var(--ink-soft);
-      font-size: 0.88rem;
-      font-weight: 700;
+      padding: 1.75rem 1rem 2.5rem;
+      color: var(--ink);
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
       border-top: 1px solid var(--border);
     }
 
@@ -677,7 +786,7 @@
   <header class="hero">
     <div class="container">
       <div class="hero-meta">
-        <span>似顏繪101 群組</span>
+        <a href="https://www.facebook.com/groups/1078204647324492" target="_blank" rel="noopener noreferrer">似顏繪101 群組</a>
         <span class="badge">2027 全新玩法</span>
       </div>
       <h1>似顏繪里數計劃 <span>Caricature Miles</span></h1>
@@ -688,39 +797,96 @@
   <main class="container">
     <section aria-labelledby="earn-title">
       <h2 class="sec-title" id="earn-title">點賺里數</h2>
-      <div class="earn-grid">
-        <div class="card earn-card">
-          <div>
-            <div class="earn-name">每畫 1 幅</div>
-            <div class="earn-sub">幾時畫都計</div>
-          </div>
-          <div class="pts">+10 里</div>
+      <div class="card earn-card">
+        <div>
+          <div class="earn-name">每畫 1 幅</div>
+          <div class="earn-sub">幾時畫都計 · 適用作品包括：課堂功課、畫生日 Model、參與 ISCA Caricature Resolution</div>
         </div>
-        <div class="card earn-card">
+        <div class="pts">+10 里</div>
+      </div>
+      <div class="participate-note">
+        <strong>參加方法：</strong>將作品發佈至 <a href="https://www.facebook.com/groups/1078204647324492" target="_blank" rel="noopener noreferrer">FB 似顏繪101 群組</a> 即可參加
+      </div>
+    </section>
+
+    <section aria-labelledby="calc-title">
+      <h2 class="sec-title" id="calc-title">里數計算機</h2>
+      <div class="calc-grid">
+        <div class="card calc-controls">
           <div>
-            <div class="earn-name">新手第 1 幅</div>
-            <div class="earn-sub">額外獎賞</div>
-          </div>
-          <div class="pts">+20 里</div>
-        </div>
-        <div class="card earn-card highlight">
-          <div>
-            <div class="earn-name">
-              做 Model
-              <span class="tip-wrap">
-                <button type="button" class="tip-btn" aria-label="做 Model 規則說明">i</button>
-                <span class="tip-box" role="tooltip">須為本人於生日月份提供自己樣子作 Model，每人每年只可獲得 1 次。</span>
-              </span>
+            <div class="slider-row">
+              <label for="drawings-range">已畫幅數</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" id="minus-btn" aria-label="減一幅">−</button>
+                <input type="text" id="drawings-display" class="count-val" value="60" readonly aria-label="幅數" />
+                <button type="button" class="step-btn" id="plus-btn" aria-label="加一幅">+</button>
+              </div>
             </div>
-            <div class="earn-sub">生日月本人 · 每年 1 次</div>
+            <input type="range" id="drawings-range" min="0" max="120" value="60" />
           </div>
-          <div class="pts">+100 里</div>
+
+          <div class="presets">
+            <button type="button" class="preset-btn" data-val="1">1 幅</button>
+            <button type="button" class="preset-btn" data-val="10">10 幅</button>
+            <button type="button" class="preset-btn" data-val="30">30 幅</button>
+            <button type="button" class="preset-btn selected" data-val="60">60 幅</button>
+            <button type="button" class="preset-btn" data-val="120">120 幅</button>
+          </div>
+
+          <div class="bonus-box">
+            <div class="toggles-label">額外獎賞 <span>勾選加分</span></div>
+            <div class="toggles">
+              <label class="toggle-item">
+                <span class="toggle-left"><input type="checkbox" class="powerup-opt" data-bonus="20" data-min="1" />新手第 1 幅</span>
+                <span class="toggle-pts">+20 里</span>
+              </label>
+              <label class="toggle-item">
+                <span class="toggle-left">
+                  <input type="checkbox" class="powerup-opt" data-bonus="100" data-min="0" />
+                  做 Model
+                  <span class="tip-wrap">
+                    <button type="button" class="tip-btn" aria-label="做 Model 規則說明">i</button>
+                    <span class="tip-box" role="tooltip">須為本人於生日月份提供自己樣子作 Model，每人每年只可獲得 1 次。</span>
+                  </span>
+                </span>
+                <span class="toggle-pts">+100 里</span>
+              </label>
+              <label class="toggle-item">
+                <span class="toggle-left"><input type="checkbox" class="powerup-opt" data-bonus="20" data-min="10" />累計 10 幅</span>
+                <span class="toggle-pts">+20 里</span>
+              </label>
+              <label class="toggle-item">
+                <span class="toggle-left"><input type="checkbox" class="powerup-opt" data-bonus="50" data-min="30" />累計 30 幅</span>
+                <span class="toggle-pts">+50 里</span>
+              </label>
+              <label class="toggle-item">
+                <span class="toggle-left"><input type="checkbox" class="powerup-opt" data-bonus="100" data-min="50" />累計 50 幅</span>
+                <span class="toggle-pts">+100 里</span>
+              </label>
+              <label class="toggle-item">
+                <span class="toggle-left"><input type="checkbox" class="powerup-opt" data-bonus="200" data-min="100" />累計 100 幅</span>
+                <span class="toggle-pts">+200 里</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-result" aria-live="polite">
+          <div>
+            <div class="total-label">總里數</div>
+            <div class="total-number" id="total-miles">600<span>里</span></div>
+          </div>
+          <ul class="breakdown">
+            <li><span>基本 (<span id="bd-count">60</span> 幅 × 10 里)</span><strong id="bd-base">+600 里</strong></li>
+            <li><span>額外獎賞</span><strong id="bd-extra">+0 里</strong></li>
+          </ul>
+          <div class="next-note" id="next-note">仲差 600 里 → 解鎖 簽名書 (1,200 里)</div>
         </div>
       </div>
     </section>
 
     <section aria-labelledby="milestone-title">
-      <h2 class="sec-title" id="milestone-title">里數獎賞路線圖 <small>建議兌換里數</small></h2>
+      <h2 class="sec-title" id="milestone-title">里數獎賞路線圖</h2>
       <div class="milestone-box">
         <!-- Desktop Winding Path SVG -->
         <svg class="path-svg" viewBox="0 0 820 228" role="img" aria-label="里數獎賞路線圖：0里起步、100里貼紙、300里Cap帽、600里T恤、1,200里簽名書">
@@ -824,72 +990,11 @@
             <span class="v-step-bonus">1,200 里</span>
           </div>
         </div>
-
-        <div class="example-bar">
-          例：畫 60 幅 × 10 里 = <span>600 里</span> → 可換領 <span>👕 T 恤</span>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="calc-title">
-      <h2 class="sec-title" id="calc-title">里數計算機</h2>
-      <div class="calc-grid">
-        <div class="card calc-controls">
-          <div>
-            <div class="slider-row">
-              <label for="drawings-range">已畫幅數</label>
-              <div class="stepper">
-                <button type="button" class="step-btn" id="minus-btn" aria-label="減一幅">−</button>
-                <input type="text" id="drawings-display" class="count-val" value="60" readonly aria-label="幅數" />
-                <button type="button" class="step-btn" id="plus-btn" aria-label="加一幅">+</button>
-              </div>
-            </div>
-            <input type="range" id="drawings-range" min="0" max="120" value="60" />
-          </div>
-
-          <div class="presets">
-            <button type="button" class="preset-btn" data-val="1">1 幅</button>
-            <button type="button" class="preset-btn" data-val="10">10 幅</button>
-            <button type="button" class="preset-btn" data-val="30">30 幅</button>
-            <button type="button" class="preset-btn selected" data-val="60">60 幅</button>
-            <button type="button" class="preset-btn" data-val="120">120 幅</button>
-          </div>
-
-          <div class="toggles">
-            <label class="toggle-item">
-              <span class="toggle-left"><input type="checkbox" id="opt-newbie" />新手第 1 幅</span>
-              <span class="toggle-pts">+20 里</span>
-            </label>
-            <label class="toggle-item">
-              <span class="toggle-left">
-                <input type="checkbox" id="opt-model" />
-                做 Model
-                <span class="tip-wrap">
-                  <button type="button" class="tip-btn" aria-label="做 Model 規則說明">i</button>
-                  <span class="tip-box" role="tooltip">須為本人於生日月份提供自己樣子作 Model，每人每年只可獲得 1 次。</span>
-                </span>
-              </span>
-              <span class="toggle-pts">+100 里</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="calc-result" aria-live="polite">
-          <div>
-            <div class="total-label">總里數</div>
-            <div class="total-number" id="total-miles">600<span>里</span></div>
-          </div>
-          <ul class="breakdown">
-            <li><span>基本 (<span id="bd-count">60</span> 幅 × 10 里)</span><strong id="bd-base">+600 里</strong></li>
-            <li><span>新手 / Model</span><strong id="bd-extra">+0 里</strong></li>
-          </ul>
-          <div class="next-note" id="next-note">仲差 600 里 → 解鎖 簽名書 (1,200 里)</div>
-        </div>
       </div>
     </section>
 
     <section aria-labelledby="rewards-title">
-      <h2 class="sec-title" id="rewards-title">儲夠換禮物 <small>建議兌換里數</small></h2>
+      <h2 class="sec-title" id="rewards-title">儲夠換禮物</h2>
       <div class="rewards-grid">
         <div class="card reward-card" data-cost="100">
           <span class="icon" aria-hidden="true">🏷️</span>
@@ -926,8 +1031,7 @@
     const displayInput = document.getElementById("drawings-display");
     const minusBtn = document.getElementById("minus-btn");
     const plusBtn = document.getElementById("plus-btn");
-    const newbieBox = document.getElementById("opt-newbie");
-    const modelBox = document.getElementById("opt-model");
+    const powerupBoxes = document.querySelectorAll(".powerup-opt");
     const presetBtns = document.querySelectorAll(".preset-btn");
     const pathNodes = document.querySelectorAll(".path-node");
     const vSteps = document.querySelectorAll(".v-step");
@@ -1006,7 +1110,15 @@
       displayInput.value = count;
 
       const base = count * 10;
-      const extra = (count > 0 && newbieBox.checked ? 20 : 0) + (modelBox.checked ? 100 : 0);
+      let extra = 0;
+      powerupBoxes.forEach((box) => {
+        const min = Number(box.dataset.min) || 0;
+        const locked = count < min;
+        box.disabled = locked;
+        if (locked) box.checked = false;
+        box.closest(".toggle-item").classList.toggle("disabled", locked);
+        if (box.checked) extra += Number(box.dataset.bonus) || 0;
+      });
       const total = base + extra;
       const { current, next } = getPrizeProgress(total);
 
@@ -1059,8 +1171,7 @@
     rangeInput.addEventListener("input", (e) => update(e.target.value));
     minusBtn.addEventListener("click", () => update(Number(rangeInput.value) - 1));
     plusBtn.addEventListener("click", () => update(Number(rangeInput.value) + 1));
-    newbieBox.addEventListener("change", () => update(rangeInput.value));
-    modelBox.addEventListener("change", () => update(rangeInput.value));
+    powerupBoxes.forEach((box) => box.addEventListener("change", () => update(rangeInput.value)));
     presetBtns.forEach((b) => b.addEventListener("click", () => update(b.dataset.val)));
     pathNodes.forEach((n) => n.addEventListener("click", () => update(n.dataset.drawings)));
     vSteps.forEach((s) => s.addEventListener("click", () => update(s.dataset.drawings)));
