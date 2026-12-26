@@ -118,42 +118,92 @@
     }
 
     .earn-card {
-      padding: 1.15rem 1.35rem;
-      display: flex;
+      padding: 1.35rem 1.5rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
       align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
+      gap: 1.6rem;
     }
 
-    .earn-name {
+    .earn-rate {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding-right: 0.25rem;
+    }
+
+    .earn-pts {
+      font-size: 2.25rem;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .earn-pts span {
+      font-size: 0.98rem;
       font-weight: 800;
-      font-size: 1.12rem;
+      color: var(--ink);
+      margin-left: 0.3rem;
     }
 
-    .earn-sub {
-      font-size: 0.88rem;
+    .earn-tagline {
+      font-size: 0.94rem;
+      font-weight: 800;
       color: var(--ink-soft);
-      margin-top: 0.25rem;
-      line-height: 1.55;
+      white-space: nowrap;
     }
 
-    .earn-sub a {
-      color: var(--orange-deep);
+    .earn-details {
+      border-left: 1px solid var(--border);
+      padding-left: 1.6rem;
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .earn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.55rem;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .earn-row-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink-soft);
+      min-width: 4.2rem;
+    }
+
+    .earn-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .earn-tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.16rem 0.65rem;
+      font-size: 0.86rem;
       font-weight: 700;
+      color: var(--ink);
+    }
+
+    .earn-row a {
+      color: var(--orange-deep);
+      font-weight: 800;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
-    .earn-sub a:hover {
+    .earn-row a:hover {
       color: var(--orange);
-    }
-
-    .pts {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: var(--orange);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
     }
 
     /* Tooltip */
@@ -734,21 +784,32 @@
 
     footer {
       text-align: center;
-      padding: 1.75rem 1rem 2.5rem;
-      color: var(--ink);
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
+      padding: 2.25rem 1rem 3rem;
+      color: var(--charcoal);
+      font-size: clamp(1.45rem, 3.4vw, 1.9rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
       border-top: 1px solid var(--border);
     }
 
     footer span { color: var(--orange); }
 
     @media (max-width: 760px) {
-      .earn-grid,
+      .earn-card,
       .calc-grid,
       .toggles {
         grid-template-columns: 1fr;
+      }
+
+      .earn-card {
+        gap: 1rem;
+      }
+
+      .earn-details {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid var(--border);
+        padding-top: 1rem;
       }
 
       .rewards-grid {
@@ -770,7 +831,6 @@
         <span class="badge">2027 全新玩法</span>
       </div>
       <h1>似顏繪里數計劃 <span>Caricature Miles</span></h1>
-      <p class="hero-tagline">幾時畫都賺 · 有畫就有分</p>
     </div>
   </header>
 
@@ -778,14 +838,24 @@
     <section aria-labelledby="earn-title">
       <h2 class="sec-title" id="earn-title">點賺里數</h2>
       <div class="card earn-card">
-        <div>
-          <div class="earn-name">每畫 1 幅</div>
-          <div class="earn-sub">
-            適用作品：課堂功課、畫生日 Model、ISCA Caricature Resolution<br />
-            發佈作品至 <a href="https://www.facebook.com/groups/1078204647324492" target="_blank" rel="noopener noreferrer">FB 似顏繪101 群組</a> 即可參加
+        <div class="earn-rate">
+          <div class="earn-pts">+10 里<span>/ 1 幅</span></div>
+          <div class="earn-tagline">幾時畫都賺 · 有畫就有分</div>
+        </div>
+        <div class="earn-details">
+          <div class="earn-row">
+            <span class="earn-row-label">適用作品</span>
+            <div class="earn-tags">
+              <span class="earn-tag">課堂功課</span>
+              <span class="earn-tag">畫生日 Model</span>
+              <span class="earn-tag">ISCA Caricature Resolution</span>
+            </div>
+          </div>
+          <div class="earn-row">
+            <span class="earn-row-label">參加方法</span>
+            <span>發佈作品至 <a href="https://www.facebook.com/groups/1078204647324492" target="_blank" rel="noopener noreferrer">FB 似顏繪101 群組</a> 即可計分</span>
           </div>
         </div>
-        <div class="pts">+10 里</div>
       </div>
     </section>
 
@@ -832,19 +902,19 @@
                 <span class="toggle-pts">+100 里</span>
               </label>
               <label class="toggle-item">
-                <span class="toggle-left"><input type="checkbox" class="powerup-opt" data-bonus="20" data-min="10" />累計 10 幅</span>
+                <span class="toggle-left"><input type="checkbox" class="powerup-opt" data-bonus="20" data-min="10" data-group="milestone" />累計 10 幅</span>
                 <span class="toggle-pts">+20 里</span>
               </label>
               <label class="toggle-item">
-                <span class="toggle-left"><input type="checkbox" class="powerup-opt" data-bonus="50" data-min="30" />累計 30 幅</span>
+                <span class="toggle-left"><input type="checkbox" class="powerup-opt" data-bonus="50" data-min="30" data-group="milestone" />累計 30 幅</span>
                 <span class="toggle-pts">+50 里</span>
               </label>
               <label class="toggle-item">
-                <span class="toggle-left"><input type="checkbox" class="powerup-opt" data-bonus="100" data-min="50" />累計 50 幅</span>
+                <span class="toggle-left"><input type="checkbox" class="powerup-opt" data-bonus="100" data-min="50" data-group="milestone" />累計 50 幅</span>
                 <span class="toggle-pts">+100 里</span>
               </label>
               <label class="toggle-item">
-                <span class="toggle-left"><input type="checkbox" class="powerup-opt" data-bonus="200" data-min="100" />累計 100 幅</span>
+                <span class="toggle-left"><input type="checkbox" class="powerup-opt" data-bonus="200" data-min="100" data-group="milestone" />累計 100 幅</span>
                 <span class="toggle-pts">+200 里</span>
               </label>
             </div>
@@ -860,7 +930,7 @@
             <li><span>基本 (<span id="bd-count">60</span> 幅 × 10 里)</span><strong id="bd-base">+600 里</strong></li>
             <li><span>額外獎賞</span><strong id="bd-extra">+0 里</strong></li>
           </ul>
-          <div class="next-note" id="next-note">仲差 600 里 → 解鎖 簽名書 (1,200 里)</div>
+          <div class="next-note" id="next-note">仲差 600 里 → 解鎖 Copic Marker 套裝 (1,200 里)</div>
         </div>
       </div>
     </section>
@@ -869,7 +939,7 @@
       <h2 class="sec-title" id="milestone-title">里數獎賞路線圖</h2>
       <div class="milestone-box">
         <!-- Desktop Winding Path SVG -->
-        <svg class="path-svg" viewBox="0 0 820 228" role="img" aria-label="里數獎賞路線圖：0里起步、100里貼紙、300里Cap帽、600里T恤、1,200里簽名書">
+        <svg class="path-svg" viewBox="0 0 820 228" role="img" aria-label="里數獎賞路線圖：0里起步、100里Cap、300里Copic Marker、600里Tee、1,200里Copic Marker 套裝">
           <path
             id="base-road"
             d="M 65 136 C 125 136, 165 82, 225 82 C 295 82, 340 142, 410 142 C 480 142, 525 82, 595 82 C 655 82, 695 136, 748 136"
@@ -913,7 +983,7 @@
           <!-- Stop 1: 100 -->
           <g class="path-node" data-miles="100" data-drawings="10">
             <rect class="node-card" x="160" y="8" width="130" height="48" rx="12" />
-            <text class="node-title" x="225" y="27">🏷️ 貼紙</text>
+            <text class="node-title" x="225" y="27">🧢 Cap</text>
             <text class="node-bonus" x="225" y="46">100 里</text>
             <circle class="node-pin-bg" cx="225" cy="82" r="18" />
             <text class="node-pin-txt" x="225" y="82">100</text>
@@ -921,8 +991,8 @@
 
           <!-- Stop 2: 300 -->
           <g class="path-node" data-miles="300" data-drawings="30">
-            <rect class="node-card" x="345" y="168" width="130" height="48" rx="12" />
-            <text class="node-title" x="410" y="187">🧢 Cap 帽</text>
+            <rect class="node-card" x="336" y="168" width="148" height="48" rx="12" />
+            <text class="node-title" x="410" y="187">🖍️ Copic Marker</text>
             <text class="node-bonus" x="410" y="206">300 里</text>
             <circle class="node-pin-bg" cx="410" cy="142" r="18" />
             <text class="node-pin-txt" x="410" y="142">300</text>
@@ -931,7 +1001,7 @@
           <!-- Stop 3: 600 -->
           <g class="path-node" data-miles="600" data-drawings="60">
             <rect class="node-card" x="530" y="8" width="130" height="48" rx="12" />
-            <text class="node-title" x="595" y="27">👕 T 恤</text>
+            <text class="node-title" x="595" y="27">👕 Tee</text>
             <text class="node-bonus" x="595" y="46">600 里</text>
             <circle class="node-pin-bg" cx="595" cy="82" r="18" />
             <text class="node-pin-txt" x="595" y="82">600</text>
@@ -939,9 +1009,9 @@
 
           <!-- Stop 4: 1200 -->
           <g class="path-node" data-miles="1200" data-drawings="120">
-            <rect class="node-card" x="682" y="164" width="132" height="48" rx="12" />
-            <text class="node-title" x="748" y="183">📖 簽名書</text>
-            <text class="node-bonus" x="748" y="202">1,200 里</text>
+            <rect class="node-card" x="652" y="164" width="164" height="48" rx="12" />
+            <text class="node-title" x="734" y="183">🎨 Copic Marker 套裝</text>
+            <text class="node-bonus" x="734" y="202">1,200 里</text>
             <circle class="node-pin-bg" cx="748" cy="136" r="20" />
             <text class="node-pin-txt" x="748" y="136">1200</text>
           </g>
@@ -954,19 +1024,19 @@
             <span class="v-step-sub">0 里</span>
           </div>
           <div class="v-step" data-miles="100" data-drawings="10">
-            <span class="v-step-left">🏷️ 貼紙</span>
+            <span class="v-step-left">🧢 Cap</span>
             <span class="v-step-bonus">100 里</span>
           </div>
           <div class="v-step" data-miles="300" data-drawings="30">
-            <span class="v-step-left">🧢 Cap 帽</span>
+            <span class="v-step-left">🖍️ Copic Marker</span>
             <span class="v-step-bonus">300 里</span>
           </div>
           <div class="v-step" data-miles="600" data-drawings="60">
-            <span class="v-step-left">👕 T 恤</span>
+            <span class="v-step-left">👕 Tee</span>
             <span class="v-step-bonus">600 里</span>
           </div>
           <div class="v-step" data-miles="1200" data-drawings="120">
-            <span class="v-step-left">📖 簽名書</span>
+            <span class="v-step-left">🎨 Copic Marker 套裝</span>
             <span class="v-step-bonus">1,200 里</span>
           </div>
         </div>
@@ -977,26 +1047,26 @@
       <h2 class="sec-title" id="rewards-title">儲夠換禮物</h2>
       <div class="rewards-grid">
         <div class="card reward-card" data-cost="100">
-          <span class="icon" aria-hidden="true">🏷️</span>
-          <div class="reward-name">貼紙</div>
+          <span class="icon" aria-hidden="true">🧢</span>
+          <div class="reward-name">Cap</div>
           <div class="reward-miles">100 里</div>
           <span class="reward-status">可換領 ✓</span>
         </div>
         <div class="card reward-card" data-cost="300">
-          <span class="icon" aria-hidden="true">🧢</span>
-          <div class="reward-name">Cap 帽</div>
+          <span class="icon" aria-hidden="true">🖍️</span>
+          <div class="reward-name">Copic Marker</div>
           <div class="reward-miles">300 里</div>
           <span class="reward-status">可換領 ✓</span>
         </div>
         <div class="card reward-card" data-cost="600">
           <span class="icon" aria-hidden="true">👕</span>
-          <div class="reward-name">T 恤</div>
+          <div class="reward-name">Tee</div>
           <div class="reward-miles">600 里</div>
           <span class="reward-status">可換領 ✓</span>
         </div>
         <div class="card reward-card" data-cost="1200">
-          <span class="icon" aria-hidden="true">📖</span>
-          <div class="reward-name">簽名書</div>
+          <span class="icon" aria-hidden="true">🎨</span>
+          <div class="reward-name">Copic Marker 套裝</div>
           <div class="reward-miles">1,200 里</div>
           <span class="reward-status">仲差 600 里</span>
         </div>
@@ -1026,10 +1096,10 @@
     const nextNote = document.getElementById("next-note");
 
     const PRIZES = [
-      { miles: 100, name: "貼紙" },
-      { miles: 300, name: "Cap 帽" },
-      { miles: 600, name: "T 恤" },
-      { miles: 1200, name: "簽名書" }
+      { miles: 100, name: "Cap" },
+      { miles: 300, name: "Copic Marker" },
+      { miles: 600, name: "Tee" },
+      { miles: 1200, name: "Copic Marker 套裝" }
     ];
 
     const STOPS_X = [
@@ -1090,10 +1160,20 @@
       displayInput.value = count;
 
       const base = count * 10;
+      let highestMilestone = 0;
+      powerupBoxes.forEach((box) => {
+        if (box.dataset.group === "milestone") {
+          const min = Number(box.dataset.min) || 0;
+          if (count >= min && min > highestMilestone) highestMilestone = min;
+        }
+      });
+
       let extra = 0;
       powerupBoxes.forEach((box) => {
         const min = Number(box.dataset.min) || 0;
-        const locked = count < min;
+        const locked = box.dataset.group === "milestone"
+          ? min !== highestMilestone
+          : count < min;
         box.disabled = locked;
         if (locked) box.checked = false;
         box.closest(".toggle-item").classList.toggle("disabled", locked);
@@ -1108,7 +1188,7 @@
       bdExtra.textContent = `+${extra.toLocaleString()} 里`;
       nextNote.textContent = next
         ? `仲差 ${(next.miles - total).toLocaleString()} 里 → 解鎖 ${next.name} (${next.miles.toLocaleString()} 里)`
-        : "已解鎖全部獎賞 🎉 (簽名書 · 1,200 里)";
+        : "已解鎖全部獎賞 🎉 (Copic Marker 套裝 · 1,200 里)";
 
       updatePath(total);
 
@@ -1151,7 +1231,16 @@
     rangeInput.addEventListener("input", (e) => update(e.target.value));
     minusBtn.addEventListener("click", () => update(Number(rangeInput.value) - 1));
     plusBtn.addEventListener("click", () => update(Number(rangeInput.value) + 1));
-    powerupBoxes.forEach((box) => box.addEventListener("change", () => update(rangeInput.value)));
+    powerupBoxes.forEach((box) => box.addEventListener("change", () => {
+      if (box.checked && box.dataset.group) {
+        powerupBoxes.forEach((other) => {
+          if (other !== box && other.dataset.group === box.dataset.group) {
+            other.checked = false;
+          }
+        });
+      }
+      update(rangeInput.value);
+    }));
     presetBtns.forEach((b) => b.addEventListener("click", () => update(b.dataset.val)));
     pathNodes.forEach((n) => n.addEventListener("click", () => update(n.dataset.drawings)));
     vSteps.forEach((s) => s.addEventListener("click", () => update(s.dataset.drawings)));
